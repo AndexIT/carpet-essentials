@@ -1,0 +1,14 @@
+plugins { id 'base' }
+
+tasks.named('wrapper') {
+    distributionSha256Sum = 'bd71102213493060956ec229d946beee57158dbd89d0e62b91bca0fa2c5f3531'
+}
+
+tasks.register('verifyLocal', Exec) {
+    description = 'Compile against the locally installed game and run standalone checks plus JUnit.'
+    environment 'LAB_JUNIT_LIB', new File(gradle.gradleHomeDir,'lib').absolutePath
+    environment 'LAB_REQUIRE_JUNIT','1'
+    commandLine 'python', 'build.py'
+}
+tasks.named('check') { dependsOn 'verifyLocal' }
+tasks.named('assemble') { dependsOn 'verifyLocal' }

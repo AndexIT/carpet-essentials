@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "package": "lab.bots.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "CommandsMixin",
+    "SpawnAccess",
+    "FakeProfileMixin",
+    "IsolatedPlayerListMixin",
+    "PlacementPacketMixin",
+    "PlacementStateMixin",
+    "StatusMixin",
+    "BotLabelMixin",
+    "ShulkerSyncMixin",
+    "SpikeMixin",
+    "RespawnMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
